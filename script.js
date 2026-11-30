@@ -14,8 +14,8 @@ const CONFIG = {
     {
       title: "Canais de Promoções",
       links: [
-        { label: "ZNC Ofertas", icon: "fa-brands fa-whatsapp", href: "https://whatsapp.com/channel/0029VbDiYMu6WaKgf9chgE3T", handle: "WhatsApp" },
-        { label: "ZNC Ofertas", icon: "fa-brands fa-telegram", href: "https://t.me/zncpromos", handle: "Telegram" }
+        { label: "ZNC Promos", icon: "fa-brands fa-whatsapp", href: "https://whatsapp.com/channel/0029VbDiYMu6WaKgf9chgE3T", handle: "WhatsApp" },
+        { label: "ZNC Promos", icon: "fa-brands fa-telegram", href: "https://t.me/zncpromos", handle: "Telegram" }
       ]
     },
   /*   {
