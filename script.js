@@ -4,10 +4,11 @@
 const CONFIG = {
   // Ícones das redes no topo (deixe "#" se ainda não tiver o link)
   social: [
-    { name: "TikTok", icon: "fa-brands fa-tiktok", href: "#" },
-    { name: "Instagram", icon: "fa-brands fa-instagram", href: "#" },
-    { name: "Discord", icon: "fa-brands fa-discord", href: "#" },
-    { name: "Facebook", icon: "fa-brands fa-facebook", href: "#" }
+    //{ name: "TikTok", icon: "fa-brands fa-tiktok", href: "#" },
+    { name: "YouTube", icon: "fa-brands fa-youtube", href: "https://www.youtube.com/@znctec" },
+    { name: "Instagram", icon: "fa-brands fa-instagram", href: "https://www.instagram.com/znctec" },
+    { name: "Facebook", icon: "fa-brands fa-facebook", href: "https://www.facebook.com/znctec" },
+    { name: "Discord", icon: "fa-brands fa-discord", href: "https://discord.gg/znctec" },
   ],
   // Faixa de lojas no fim da página (imagens na pasta logos/)
   stores: {
