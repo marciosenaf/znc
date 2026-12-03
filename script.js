@@ -8,7 +8,7 @@ const CONFIG = {
     { name: "YouTube", icon: "fa-brands fa-youtube", href: "https://www.youtube.com/@znctec" },
     { name: "Instagram", icon: "fa-brands fa-instagram", href: "https://www.instagram.com/znctec" },
     { name: "Facebook", icon: "fa-brands fa-facebook", href: "https://www.facebook.com/znctec" },
-    { name: "Discord", icon: "fa-brands fa-discord", href: "https://discord.gg/znctec" },
+    { name: "Discord", icon: "fa-brands fa-discord", href: "https://discord.gg/7TCxx7jRBw" },
   ],
   // Faixa de lojas no fim da página (imagens na pasta logos/)
   stores: {
