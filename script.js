@@ -11,7 +11,7 @@ const CONFIG = {
   ],
   // Faixa de lojas no fim da página (imagens na pasta logos/)
   stores: {
-    title: "Todas as lojas oficiais que trabalhamos",
+    title: "Nossas lojas parceiras",
     items: [
       { name: "Shopee", img: "logos/shopee.jpeg" },
       { name: "Mercado Livre", img: "logos/mercadolivre.jpeg" },
