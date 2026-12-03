@@ -4,28 +4,39 @@
 const CONFIG = {
   // Ícones das redes no topo (deixe "#" se ainda não tiver o link)
   social: [
-    { name: "YouTube", icon: "fa-brands fa-youtube", href: "https://www.youtube.com/@znctec" },
-   /* { name: "TikTok", icon: "fa-brands fa-tiktok", href: "https://www.tiktok.com/@zncmeme" },*/
-    { name: "Instagram", icon: "fa-brands fa-instagram", href: "https://www.instagram.com/znctec/" },
-    { name: "Facebook", icon: "fa-brands fa-facebook", href: "https://www.facebook.com/znctec" },
-    { name: "Discord", icon: "fa-brands fa-discord", href: "https://discord.gg/7TCxx7jRBw" },
+    { name: "TikTok", icon: "fa-brands fa-tiktok", href: "#" },
+    { name: "Instagram", icon: "fa-brands fa-instagram", href: "#" },
+    { name: "Discord", icon: "fa-brands fa-discord", href: "#" },
+    { name: "Facebook", icon: "fa-brands fa-facebook", href: "#" }
   ],
+  // Faixa de lojas no fim da página (imagens na pasta logos/)
+  stores: {
+    title: "Todas as lojas oficiais que trabalhamos",
+    items: [
+      { name: "Shopee", img: "logos/shopee.jpeg" },
+      { name: "Mercado Livre", img: "logos/mercadolivre.jpeg" },
+      { name: "Magalu", img: "logos/magalu.jpeg" },
+      { name: "AliExpress", img: "logos/aliexpress.jpeg" },
+      { name: "Amazon", img: "logos/amazon.jpeg" },
+      { name: "KaBuM!", img: "logos/kabum.jpeg" },
+      { name: "TikTok Shop", img: "logos/tiktokshop.jpeg" }
+    ]
+  },
   sections: [
     {
       title: "Canais de Promoções",
       links: [
-        { label: "whatsapp", icon: "fa-brands fa-whatsapp", href: "https://whatsapp.com/channel/0029VbDiYMu6WaKgf9chgE3T", handle: "WhatsApp" },
+        { label: "WhatsApp", icon: "fa-brands fa-whatsapp", href: "https://whatsapp.com/channel/0029VbDiYMu6WaKgf9chgE3T", handle: "WhatsApp" },
         { label: "Telegram", icon: "fa-brands fa-telegram", href: "https://t.me/zncpromos", handle: "Telegram" },
-        { label: "Website", icon: "fa-solid fa-tags", href: "https://disparapromo.com.br/p/zncpromos", handle: "Telegram" }
+        { label: "Website", icon: "fa-solid fa-tags", href: "https://disparapromo.com.br/p/zncpromos", handle: "Website" },
       ]
     },
-  /*   {
+    /* {
       title: "Sigam as Redes",
       links: [
-   //     { label: "ZNC Tech", icon: "fa-brands fa-youtube", href: "", handle: "YouTube" },
- //       { label: "ZNC", icon: "fa-brands fa-discord", href: "#", handle: "Discord" }
+      //  { label: "ZNC", icon: "fa-brands fa-discord", href: "#", handle: "Discord" }
       ]
-    }  */
+    } */ 
   ],
   /* accordion: {
     title: "Redes de Memes",
@@ -172,6 +183,38 @@ function renderAccordion() {
   app.appendChild(section);
 }
 
+function renderStores() {
+  const cfg = CONFIG.stores;
+  if (!cfg || !cfg.items?.length) return;
+
+  const section = document.createElement("section");
+  section.className = "stores";
+
+  const title = document.createElement("p");
+  title.className = "stores-title";
+  title.textContent = cfg.title;
+
+  const row = document.createElement("div");
+  row.className = "stores-row";
+
+  cfg.items.forEach(({ name, img }) => {
+    const badge = document.createElement("div");
+    badge.className = "store-badge";
+    badge.title = name;
+
+    const image = document.createElement("img");
+    image.src = img;
+    image.alt = name;
+    image.loading = "lazy";
+
+    badge.appendChild(image);
+    row.appendChild(badge);
+  });
+
+  section.append(title, row);
+  app.appendChild(section);
+}
+
 /* ========= LOGO COM FALLBACK ========= */
 function setupLogoFallback() {
   if (!logo) return;
@@ -217,11 +260,10 @@ function init() {
   renderSocial();
   renderSections();
   if (CONFIG.accordion) renderAccordion();
+  renderStores();
   setupLogoFallback();
   setupShare();
   if (yearEl) yearEl.textContent = new Date().getFullYear();
 }
 
 init();
-
-//     <span>© <span id="year"></span> Zona Não Controlada</span>

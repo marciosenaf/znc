@@ -350,6 +350,60 @@ body::before {
   padding-top: var(--gap);
 }
 
+/* ========= LOJAS PARCEIRAS ========= */
+.stores {
+  width: 100%;
+  margin-top: 52px;
+  text-align: center;
+}
+
+.stores-title {
+  margin: 0 0 16px;
+  font-size: clamp(.82rem, 2.5vw, .95rem);
+  color: #9aa;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.stores-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: clamp(10px, 2.5vw, 18px);
+}
+
+.store-badge {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #fff;
+  border: 2px solid rgba(255, 255, 255, .25);
+  display: grid;
+  place-items: center;
+  padding: 6px;
+  overflow: hidden;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, .45);
+  transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+  cursor: default;
+}
+
+.store-badge:hover {
+  transform: translateY(-3px) scale(1.06);
+  border-color: var(--fire-1);
+  box-shadow: 0 6px 18px rgba(255, 140, 0, .35);
+}
+
+.store-badge img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+@media (min-width: 768px) {
+  .store-badge { width: 56px; height: 56px; }
+}
+
 /* ========= RODAPÉ ========= */
 footer {
   margin-top: 32px;
