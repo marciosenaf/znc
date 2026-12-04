@@ -263,6 +263,10 @@ body::before {
   background: linear-gradient(90deg, rgba(255, 140, 0, .6), transparent);
 }
 
+.section-title:empty {
+  display: none;
+}
+
 .links {
   display: flex;
   flex-direction: column;

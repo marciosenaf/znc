@@ -23,7 +23,19 @@ const CONFIG = {
       { name: "TikTok Shop", img: "logos/tiktokshop.jpeg" }
     ]
   },
+  
+  
   sections: [
+
+    {
+
+      title: "instalar",
+
+      links: [
+        { label: "GTA VI", icon: "", href: "https://drive.google.com/drive/folders/1q1WYMWWelbi4ddYDuIzGGguzCsn8xbI1", handle: "Discord" }
+      ]
+    },
+
     {
       title: "Canais de Promoções",
       links: [
@@ -128,15 +140,18 @@ function renderSections() {
     const section = document.createElement("section");
     section.className = "section";
 
-    const title = document.createElement("h2");
-    title.className = "section-title";
-    title.textContent = sec.title;
+    if (sec.title) {
+      const title = document.createElement("h2");
+      title.className = "section-title";
+      title.textContent = sec.title;
+      section.appendChild(title);
+    }
 
     const list = document.createElement("div");
     list.className = "links";
     sec.links.forEach((l) => list.appendChild(createLinkCard(l)));
 
-    section.append(title, list);
+    section.appendChild(list);
     app.appendChild(section);
   });
 }
