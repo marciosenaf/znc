@@ -537,3 +537,56 @@ footer {
   .page { padding-top: 16px; }
   .avatar { width: 80px; height: 80px; }
 }
+
+/* ========= BALÕES: REDES SOCIAIS ========= */
+.social-link { position: relative; }
+
+.social-link::after {
+  content: attr(data-name);
+  position: absolute;
+  bottom: calc(100% + 10px);
+  left: 50%;
+  transform: translateX(-50%) translateY(4px);
+  background: #fff;
+  color: #111;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: .8rem;
+  font-weight: 600;
+  white-space: nowrap;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, .45);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .2s ease, transform .2s ease;
+  z-index: 5;
+}
+
+.social-link::before {
+  content: "";
+  position: absolute;
+  bottom: calc(100% + 4px);
+  left: 50%;
+  transform: translateX(-50%);
+  border: 6px solid transparent;
+  border-top-color: #fff;
+  opacity: 0;
+  transition: opacity .2s ease;
+  z-index: 5;
+}
+
+.social-link:hover::after,
+.social-link:focus-visible::after {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+.social-link:hover::before,
+.social-link:focus-visible::before { opacity: 1; }
+
+/* ========= BALÕES: LOJAS (hover) ========= */
+.store-badge:hover::after {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+.store-badge:hover::before { opacity: 1; }

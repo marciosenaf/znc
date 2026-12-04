@@ -27,7 +27,7 @@ const CONFIG = {
     {
       title: "Canais de Promoções",
       links: [
-        { label: "WhatsApp", icon: "fa-brands fa-whatsapp", href: "https://whatsapp.com/channel/0029VbDiYMu6WaKgf9chgE3T", handle: "WhatsApp" },
+        { label: "WhatsApp",  icon: "fa-brands fa-whatsapp", href: "https://whatsapp.com/channel/0029VbDiYMu6WaKgf9chgE3T", handle: "WhatsApp" },
         { label: "Telegram", icon: "fa-brands fa-telegram", href: "https://t.me/zncpromos", handle: "Telegram" },
         { label: "Website", icon: "fa-solid fa-tags", href: "https://disparapromo.com.br/p/zncpromos", handle: "Website" },
       ]
@@ -113,6 +113,7 @@ function renderSocial() {
     a.rel = "noopener noreferrer";
     a.setAttribute("aria-label", name);
     a.title = name;
+    a.dataset.name = name;
 
     const i = document.createElement("i");
     i.className = icon;
@@ -202,7 +203,8 @@ function renderStores() {
     const badge = document.createElement("div");
     badge.className = "store-badge";
     badge.title = name;
-
+    badge.dataset.name = name;
+    
     const image = document.createElement("img");
     image.src = img;
     image.alt = name;
