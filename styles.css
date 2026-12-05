@@ -401,27 +401,12 @@ body::before {
 }
 
 /* ========= LOJAS PARCEIRAS ========= */
-.stores {
-  position: relative;
-  z-index: 2;
-  width: 100%;
-  margin-top: 52px;
-  text-align: center;
-}
-
-.stores-title {
-  margin: 0 0 16px;
-  font-size: clamp(.82rem, 2.5vw, .95rem);
-  color: #9aa;
-  font-weight: 600;
-  line-height: 1.4;
-}
-
 .stores-row {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
   gap: clamp(10px, 2.5vw, 18px);
+  padding-bottom: 4px;
 }
 
 .store-badge {

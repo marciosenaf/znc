@@ -10,9 +10,9 @@ const CONFIG = {
     { name: "Facebook", icon: "fa-brands fa-facebook", href: "https://www.facebook.com/znctec" },
     { name: "Discord", icon: "fa-brands fa-discord", href: "https://discord.gg/7TCxx7jRBw" },
   ],
-  // Faixa de lojas no fim da página (imagens na pasta logos/)
+
+  // Lojas parceiras (imagens na pasta logos/)
   stores: {
-    title: "Nossas lojas parceiras",
     items: [
       { name: "Shopee", img: "logos/shopee.jpeg" },
       { name: "Mercado Livre", img: "logos/mercadolivre.jpeg" },
@@ -23,34 +23,34 @@ const CONFIG = {
       { name: "TikTok Shop", img: "logos/tiktokshop.jpeg" }
     ]
   },
-  
-  
+
   sections: [
+    {
+      title: "Canais de Promoções",
+      links: [
+        { label: "WhatsApp", icon: "fa-brands fa-whatsapp", href: "https://whatsapp.com/channel/0029VbDiYMu6WaKgf9chgE3T", handle: "WhatsApp" },
+        { label: "Telegram", icon: "fa-brands fa-telegram", href: "https://t.me/zncpromos", handle: "Telegram" },
+        { label: "Website", icon: "fa-solid fa-tags", href: "https://disparapromo.com.br/p/zncpromos", handle: "Website" },
+      ]
+    },
+
+    { title: "Nossas lojas parceiras", stores: true },
 
     {
-
       title: "instalar",
-
       links: [
         { label: "GTA VI", icon: "", href: "https://drive.google.com/drive/folders/1q1WYMWWelbi4ddYDuIzGGguzCsn8xbI1", handle: "Discord" }
       ]
     },
 
-    {
-      title: "Canais de Promoções",
-      links: [
-        { label: "WhatsApp",  icon: "fa-brands fa-whatsapp", href: "https://whatsapp.com/channel/0029VbDiYMu6WaKgf9chgE3T", handle: "WhatsApp" },
-        { label: "Telegram", icon: "fa-brands fa-telegram", href: "https://t.me/zncpromos", handle: "Telegram" },
-        { label: "Website", icon: "fa-solid fa-tags", href: "https://disparapromo.com.br/p/zncpromos", handle: "Website" },
-      ]
-    },
     /* {
       title: "Sigam as Redes",
       links: [
       //  { label: "ZNC", icon: "fa-brands fa-discord", href: "#", handle: "Discord" }
       ]
-    } */ 
+    } */
   ],
+
   /* accordion: {
     title: "Redes de Memes",
     emoji: "😂",
@@ -147,6 +147,12 @@ function renderSections() {
       section.appendChild(title);
     }
 
+    if (sec.stores) {
+      renderStores(section);
+      app.appendChild(section);
+      return;
+    }
+
     const list = document.createElement("div");
     list.className = "links";
     sec.links.forEach((l) => list.appendChild(createLinkCard(l)));
@@ -200,16 +206,9 @@ function renderAccordion() {
   app.appendChild(section);
 }
 
-function renderStores() {
+function renderStores(parent) {
   const cfg = CONFIG.stores;
   if (!cfg || !cfg.items?.length) return;
-
-  const section = document.createElement("section");
-  section.className = "stores";
-
-  const title = document.createElement("p");
-  title.className = "stores-title";
-  title.textContent = cfg.title;
 
   const row = document.createElement("div");
   row.className = "stores-row";
@@ -219,7 +218,7 @@ function renderStores() {
     badge.className = "store-badge";
     badge.title = name;
     badge.dataset.name = name;
-    
+
     const image = document.createElement("img");
     image.src = img;
     image.alt = name;
@@ -229,8 +228,7 @@ function renderStores() {
     row.appendChild(badge);
   });
 
-  section.append(title, row);
-  app.appendChild(section);
+  parent.appendChild(row);
 }
 
 /* ========= LOGO COM FALLBACK ========= */
@@ -278,7 +276,6 @@ function init() {
   renderSocial();
   renderSections();
   if (CONFIG.accordion) renderAccordion();
-  renderStores();
   setupLogoFallback();
   setupShare();
   if (yearEl) yearEl.textContent = new Date().getFullYear();
