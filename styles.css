@@ -408,6 +408,10 @@ body::before {
   padding: 16px;
 }
 
+.stores .links + .section-title {
+  margin-top: 24px;
+}
+
 .stores-row {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(60px, 1fr));
@@ -420,7 +424,7 @@ body::before {
   display: flex;
   align-items: center;
   justify-content: center;
-  overflow: hidden;
+  overflow: visible;
   background: #fff;
   border: 2px solid transparent;
   border-radius: 8px;
@@ -444,8 +448,53 @@ body::before {
   display: block;
 }
 
+/* Balão: lojas parceiras */
+.store-card::after {
+  content: attr(data-name);
+  position: absolute;
+  bottom: calc(100% + 10px);
+  left: 50%;
+  transform: translateX(-50%) translateY(4px);
+  background: #fff;
+  color: #111;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: .8rem;
+  font-weight: 600;
+  white-space: nowrap;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, .45);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .2s ease, transform .2s ease;
+  z-index: 20;
+}
+
+.store-card::before {
+  content: "";
+  position: absolute;
+  bottom: calc(100% + 4px);
+  left: 50%;
+  transform: translateX(-50%);
+  border: 6px solid transparent;
+  border-top-color: #fff;
+  opacity: 0;
+  transition: opacity .2s ease;
+  z-index: 20;
+}
+
+.store-card:hover::after,
+.store-card:focus-visible::after {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+.store-card:hover::before,
+.store-card:focus-visible::before {
+  opacity: 1;
+}
+
 @media (min-width: 768px) {
-  .store-card { height: 72px; }
+  .store-card { height: 40px; }
 }
 
 /* ========= RODAPÉ ========= */
@@ -526,8 +575,4 @@ footer {
 @media (max-height: 500px) and (orientation: landscape) {
   .page { padding-top: 16px; }
   .avatar { width: 80px; height: 80px; }
-}
-
-.stores .links + .section-title {
-  margin-top: 24px;
 }

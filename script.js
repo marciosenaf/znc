@@ -28,7 +28,7 @@ const CONFIG = {
     {
       title: "Canais de Promoções",
       stores: true,
-      storesTitle: "Lojas parceiras oficiais",
+      storesTitle: "Lojas Parceiras Oficiais",
       links: [
         { label: "WhatsApp", icon: "fa-brands fa-whatsapp", href: "/go/whatsapp", handle: "WhatsApp" },
         { label: "Telegram", icon: "fa-brands fa-telegram", href: "/go/telegram", handle: "Telegram" },
