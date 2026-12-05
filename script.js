@@ -24,22 +24,22 @@ const CONFIG = {
     ]
   },
 
-  sections: [
+    sections: [
     {
       title: "Canais de Promoções",
+      stores: true,
+      storesTitle: "Lojas parceiras oficiais",
       links: [
-        { label: "WhatsApp", icon: "fa-brands fa-whatsapp", href: "https://whatsapp.com/channel/0029VbDiYMu6WaKgf9chgE3T", handle: "WhatsApp" },
-        { label: "Telegram", icon: "fa-brands fa-telegram", href: "https://t.me/zncpromos", handle: "Telegram" },
-        { label: "Website", icon: "fa-solid fa-tags", href: "https://disparapromo.com.br/p/zncpromos", handle: "Website" },
+        { label: "WhatsApp", icon: "fa-brands fa-whatsapp", href: "/go/whatsapp", handle: "WhatsApp" },
+        { label: "Telegram", icon: "fa-brands fa-telegram", href: "/go/telegram", handle: "Telegram" },
+        { label: "Website", icon: "fa-solid fa-tags", href: "/go/website", handle: "Website" },
       ]
     },
-
-    { title: "Nossas lojas parceiras", stores: true },
 
     {
       title: "instalar",
       links: [
-        { label: "GTA VI", icon: "", href: "https://drive.google.com/drive/folders/1q1WYMWWelbi4ddYDuIzGGguzCsn8xbI1", handle: "Discord" }
+        { label: "GTA VI", icon: "", href: "/go/gta", handle: "Discord" }
       ]
     },
 
@@ -139,6 +139,7 @@ function renderSections() {
   CONFIG.sections.forEach((sec) => {
     const section = document.createElement("section");
     section.className = "section";
+    if (sec.stores) section.classList.add("stores");
 
     if (sec.title) {
       const title = document.createElement("h2");
@@ -147,17 +148,23 @@ function renderSections() {
       section.appendChild(title);
     }
 
-    if (sec.stores) {
-      renderStores(section);
-      app.appendChild(section);
-      return;
+    if (sec.links) {
+      const list = document.createElement("div");
+      list.className = "links";
+      sec.links.forEach((l) => list.appendChild(createLinkCard(l)));
+      section.appendChild(list);
     }
 
-    const list = document.createElement("div");
-    list.className = "links";
-    sec.links.forEach((l) => list.appendChild(createLinkCard(l)));
+    if (sec.stores) {
+      if (sec.storesTitle) {
+        const storesTitle = document.createElement("h2");
+        storesTitle.className = "section-title";
+        storesTitle.textContent = sec.storesTitle;
+        section.appendChild(storesTitle);
+      }
+      renderStores(section);
+    }
 
-    section.appendChild(list);
     app.appendChild(section);
   });
 }
@@ -214,18 +221,18 @@ function renderStores(parent) {
   row.className = "stores-row";
 
   cfg.items.forEach(({ name, img }) => {
-    const badge = document.createElement("div");
-    badge.className = "store-badge";
-    badge.title = name;
-    badge.dataset.name = name;
+    const card = document.createElement("div");
+    card.className = "store-card";
+    card.title = name;
+    card.dataset.name = name;
 
     const image = document.createElement("img");
     image.src = img;
     image.alt = name;
     image.loading = "lazy";
 
-    badge.appendChild(image);
-    row.appendChild(badge);
+    card.appendChild(image);
+    row.appendChild(card);
   });
 
   parent.appendChild(row);
