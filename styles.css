@@ -411,7 +411,7 @@ body::before {
 .stores-row {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(60px, 1fr));
-  gap: 6px;
+  gap: 15px;
 }
 
 .store-card {
