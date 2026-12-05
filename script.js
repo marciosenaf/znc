@@ -11,7 +11,7 @@ const CONFIG = {
     { name: "Discord", icon: "fa-brands fa-discord", href: "https://discord.gg/7TCxx7jRBw" },
   ],
 
-  // Lojas parceiras (imagens na pasta logos/)
+  // Lojas parceiras (imagens na pasta logos)
   stores: {
     items: [
       { name: "Mercado Livre", img: "logos/mercadolivre.jpeg" },
@@ -31,9 +31,9 @@ const CONFIG = {
       stores: true,
       storesTitle: "Lojas Parceiras Oficiais",
       links: [
-        { label: "WhatsApp", icon: "fa-brands fa-whatsapp", href: "/go/whatsapp", handle: "WhatsApp" },
-        { label: "Telegram", icon: "fa-brands fa-telegram", href: "/go/telegram", handle: "Telegram" },
-        { label: "Website", icon: "fa-solid fa-tags", href: "/go/website", handle: "Website" },
+        { label: "WhatsApp", icon: "fa-brands fa-whatsapp", href: "https://whatsapp.com/channel/0029VbDiYMu6WaKgf9chgE3T", handle: "WhatsApp" },
+        { label: "Telegram", icon: "fa-brands fa-telegram", href: "https://t.me/zncpromos", handle: "Telegram" },
+        { label: "Website", icon: "fa-solid fa-tags", href: "https://disparapromo.com.br/p/zncpromos", handle: "Website" },
       ]
     },
 
