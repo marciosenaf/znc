@@ -14,12 +14,13 @@ const CONFIG = {
   // Lojas parceiras (imagens na pasta logos/)
   stores: {
     items: [
-      { name: "Shopee", img: "logos/shopee.jpeg" },
       { name: "Mercado Livre", img: "logos/mercadolivre.jpeg" },
+      { name: "Shopee", img: "logos/shopee.jpeg" },
       { name: "Magalu", img: "logos/magalu.jpeg" },
       { name: "AliExpress", img: "logos/aliexpress.jpeg" },
       { name: "Amazon", img: "logos/amazon.jpeg" },
       { name: "KaBuM!", img: "logos/kabum.jpeg" },
+      { name: "Terabyte", img: "logos/terabyte.png" },
       { name: "TikTok Shop", img: "logos/tiktokshop.jpeg" }
     ]
   },
