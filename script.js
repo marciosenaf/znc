@@ -36,7 +36,7 @@ const CONFIG = {
         { label: "Website", icon: "fa-solid fa-tags", href: "https://disparapromo.com.br/p/zncpromos", handle: "Website" },
       ]
     },
-
+/*
     {
       title: "instalar",
       links: [
@@ -44,7 +44,7 @@ const CONFIG = {
       ]
     },
 
-    /* {
+     {
       title: "Sigam as Redes",
       links: [
       //  { label: "ZNC", icon: "fa-brands fa-discord", href: "#", handle: "Discord" }
